@@ -149,7 +149,7 @@ jobs:
 
   publish:
     if: >-
-      github.repository == '/edgeever' &&
+      github.repository == 'mr-lbsum/edgeever' &&
       github.event_name != 'pull_request' &&
       github.event_name != 'release'
     needs: container-test
@@ -285,7 +285,7 @@ jobs:
           trap - EXIT
 
   release-audit:
-    if: github.repository == '/edgeever' && github.event_name == 'release'
+    if: github.repository == 'mr-lbsum/edgeever' && github.event_name == 'release'
     name: Audit published Docker image
     runs-on: ubuntu-latest
     timeout-minutes: 10
